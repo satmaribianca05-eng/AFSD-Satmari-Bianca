@@ -1,1 +1,78 @@
+randuri = 3
+coloane = 3
+tabla = []
 
+for i in range(randuri):
+    linie = []
+    for j in range(coloane):
+        linie.append(".")
+    tabla.append(linie)
+
+def afiseaza(tabla):
+    for rand in tabla:
+        print(" ".join(rand))
+    print()
+
+def citeste_mutare(tabla, jucator):
+    while True:
+        try:
+            print(f"Rândul jucătorului {jucator}:")
+            L = int(input(" Alege linia (0, 1, 2): "))
+            C = int(input(" Alege coloana (0, 1, 2): "))
+
+            if 0 <= L < 3 and 0 <= C < 3:
+                if tabla[L][C] == ".":
+                    return L, C
+                else:
+                    print("(!) Poziția este deja ocupată! Alege alta.")
+            else:
+                print("(!) Introdu cifre între 0 și 2.")
+        except ValueError:
+            print("(!) Introdu doar numere întregi.")
+
+def stare_joc(tabla):
+    for i in range(3):
+        if tabla[i][0] == tabla[i][1] == tabla[i][2] != ".":
+            return tabla[i][0]
+        if tabla[0][i] == tabla[1][i] == tabla[2][i] != ".":
+            return tabla[0][i]
+
+    if tabla[0][0] == tabla[1][1] == tabla[2][2] != ".":
+        return tabla[0][0]
+    if tabla[0][2] == tabla[1][1] == tabla[2][0] != ".":
+        return tabla[0][2]
+
+    pozitii_neocupate = False
+    for rand in tabla:
+        if "." in rand:
+            pozitii_neocupate = True
+            break
+
+    if not pozitii_neocupate:
+        return "EGAL"
+
+    return "CONTINUA"
+
+jucator_principal = "X"
+
+while True:
+    afiseaza(tabla)
+
+    L, C = citeste_mutare(tabla, jucator_principal)
+
+    tabla[L][C] = jucator_principal
+
+    stare = stare_joc(tabla)
+
+    if stare != "CONTINUA":
+        afiseaza(tabla)
+        if stare == "EGAL":
+            print("Jocul s-a terminat la egalitate!")
+        else:
+            print(f"Felicitări! Jucătorul {stare} a câștigat!")
+        break
+
+    if jucator_principal == "X":
+        jucator_principal = "0"
+    else:
+        jucator_principal = "X"
